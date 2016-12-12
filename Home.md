@@ -24,4 +24,4 @@ doit retourner « primary » sinon il faudra reseter le quorum
     SHOW STATUS LIKE ‘wsrep_last_committed';
 appliquée à chaque serveur permet de récupérer le dernier numéro de transaction effectué sur ce serveur (plus élevé est le plus recent) 
 ###Réinitialiser le quorum à partir du serveur le plus à jour :
-   SET GLOBAL wsrep_provider_options='pc.bootstrap=YES’;
+    SET GLOBAL wsrep_provider_options='pc.bootstrap=YES’;
