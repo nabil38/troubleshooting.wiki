@@ -1,5 +1,3 @@
-#Galera
-
 ##symptôme
 1047 - WSREP has not yet prepared node for application use
 ERROR 1047 (08501) Unknown Command
