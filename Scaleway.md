@@ -20,10 +20,11 @@ And show your default routes:
     10.1.169.94/31 dev eth1  proto kernel  scope link  src 10.1.169.95
 The eth0 gateway is 10.1.169.92 (second line), the eth1 gateway is 10.1.169.94 (third line).
 
-####Route the nbd connection through eth0:
+####Set start script 
      $> nano /etc/rc.local
-Result
 
+####Route the nbd connection through eth0:
     ip route add 10.1.133.45/32 via 10.1.169.92
+####Route all the internal traffic through eth1:
     ip route add 10.0.0.0/8 via 10.1.169.94
     ip route add 169.254.0.0/16 via 10.1.169.94
