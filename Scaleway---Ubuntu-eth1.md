@@ -28,3 +28,23 @@ The eth0 gateway is 10.1.169.92 (second line), the eth1 gateway is 10.1.169.94 (
 ####Route all the internal traffic through eth1:
     ip route add 10.0.0.0/8 via 10.1.169.94
     ip route add 169.254.0.0/16 via 10.1.169.94
+
+###Verification
+To ensure your NBD connection is still valid, try to create a file:
+
+    $> touch whatever
+Since it should work, you can remove the file with rm whatever.
+
+Check you can still reach the metadata API:
+
+    $> curl http://169.254.42.42
+
+    {"api": "api-metadata", "description": "Metadata API, just query http://169.254.42.42/conf or http://169.254.42.42/conf?format=json to get info about yourself"}
+
+Ensure your are really using eth1 for internal traffic:
+
+    $> ip route get 169.254.42.42
+    169.254.42.42 via 10.1.169.94 dev eth1  src 10.1.169.95
+
+    $> ip route get 10.0.1.2 # 10.0.1.2 is a random IP address in 10.0.0.0/8
+    10.0.1.2 via 10.1.169.94 dev eth1  src 10.1.169.95
