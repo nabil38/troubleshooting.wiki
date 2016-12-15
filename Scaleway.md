@@ -3,7 +3,7 @@ C2M and C2L come with two 2.5Gbit/s interfaces. By default, all the traffic is r
 
 Use eth1 for internal trafic, and eth0 for internet (and nbd connections).
 ###Route NBD connections through eth0
-To prevent your nbd devices from being disconnected later in the tutorial, we must explicitely route them through eth0.
+To prevent your nbd devices from being disconnected, we must explicitely route them through eth0.
 
 Get the nbd server IP address:
 
@@ -12,7 +12,7 @@ Get the nbd server IP address:
     root      4265  0.0  0.0  12956   964 pts/0    S+   09:08   0:00          \_ grep --color=auto xnbd-client
 Here, the nbd server is 10.1.133.45.
 
-And show your default routes:
+Show your default routes:
 
     $> ip route
     default via 10.1.169.92 dev eth0
