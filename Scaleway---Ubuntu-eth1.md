@@ -48,3 +48,7 @@ Ensure your are really using eth1 for internal traffic:
 
     $> ip route get 10.0.1.2 # 10.0.1.2 is a random IP address in 10.0.0.0/8
     10.0.1.2 via 10.1.169.94 dev eth1  src 10.1.169.95
+
+Rancher server connection over eth1
+    $> nano /etc/hosts
+    10.2.67.23    rancher.titeya.com # 10.2.67.23 is the rancher server IP on Lan
